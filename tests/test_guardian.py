@@ -26,6 +26,16 @@ class GuardianTests(unittest.TestCase):
         self.assertTrue(bg.verify(snapshot)['ok'])
         target,n=bg.restore(snapshot,self.p/'restore')
         self.assertEqual(n,2);self.assertEqual((target/'doc'/'a.txt').read_text(),'documentos de emergencia')
+    def test_restore_write_failure_preserves_snapshot(self):
+        snapshot, _ = bg.create(self.source, self.p / 'vault')
+        target = self.p / 'restore-failed'
+        with patch.object(bg.shutil, 'copyfileobj', side_effect=OSError('simulated write failure')):
+            with self.assertRaises(OSError):
+                bg.restore(snapshot, target)
+        self.assertFalse(target.exists())
+        self.assertEqual(list(self.p.glob('.restaurando_*')), [])
+        self.assertTrue(bg.verify(snapshot)['ok'])
+
     def test_detect_modified(self):
         snap,_=bg.create(self.source,self.p/'vault')
         (snap/'arquivos'/'bin.dat').write_bytes(b'Y'*4400)
