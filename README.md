@@ -17,6 +17,8 @@
   <sub>Painel de snapshots da pasta selecionada.</sub>
 </div>
 
+[![Testes - Backup Guardian](https://github.com/odevfigueiredo/BackupGuardian/actions/workflows/python-ci-backupguardian.yml/badge.svg?branch=main)](https://github.com/odevfigueiredo/BackupGuardian/actions/workflows/python-ci-backupguardian.yml)
+
 ---
 
 ## 🛡️ Sobre
